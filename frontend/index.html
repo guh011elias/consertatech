@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConsertaTech — Gestão de Ordens de Serviço</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topo">
+        <h1>ConsertaTech — Assistência Técnica</h1>
+        <p>Sistema de Controle de Ordens de Serviço</p>
+    </header>
+
+    <main class="container">
+
+        <section class="cards-resumo">
+            <div class="card">
+                <h3>OS Abertas</h3>
+                <p id="total-abertas" class="numero">0</p>
+            </div>
+            <div class="card">
+                <h3>OS Em Reparo</h3>
+                <p id="total-reparo" class="numero">0</p>
+            </div>
+            <div class="card card-faturamento">
+                <h3>Faturamento Total (Concluídas)</h3>
+                <p id="faturamento-total" class="numero">R$ 0,00</p>
+            </div>
+        </section>
+
+        <div id="mensagem-alerta" class="alerta oculto"></div>
+
+        <section class="secao-formulario">
+            <h2 id="titulo-form">Nova Ordem de Serviço</h2>
+            
+            <form id="form-os">
+                <input type="hidden" id="os-id">
+
+                <div class="linha-form">
+                    <div class="campo">
+                        <label for="nome_cliente">Nome do Cliente *</label>
+                        <input type="text" id="nome_cliente" placeholder="Ex: Maria Silva" required>
+                    </div>
+                    <div class="campo">
+                        <label for="telefone">Telefone *</label>
+                        <input type="text" id="telefone" placeholder="Ex: (11) 99999-8888" required>
+                    </div>
+                </div>
+
+                <div class="linha-form">
+                    <div class="campo">
+                        <label for="equipamento">Equipamento *</label>
+                        <input type="text" id="equipamento" placeholder="Ex: Notebook Dell Inspiron" required>
+                    </div>
+                    <div class="campo">
+                        <label for="prioridade">Prioridade</label>
+                        <select id="prioridade">
+                            <option value="Normal">Normal</option>
+                            <option value="Urgente">Urgente</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="aviso-urgencia" class="aviso-taxa oculto">
+                    ⚠️ <strong>Atenção:</strong> No cadastro de uma OS Urgente, será adicionada automaticamente uma taxa fixa de <strong>R$ 50,00</strong> ao valor do orçamento.
+                </div>
+
+                <div class="campo">
+                    <label for="defeito_relatado">Defeito Relatado *</label>
+                    <textarea id="defeito_relatado" rows="2" placeholder="Descreva o problema informado pelo cliente..." required></textarea>
+                </div>
+
+                <div class="linha-form">
+                    <div class="campo">
+                        <label for="valor_orcamento">Valor do Orçamento (R$)</label>
+                        <input type="number" id="valor_orcamento" step="0.01" value="0.00">
+                    </div>
+
+                    <div class="campo oculto" id="grupo-status">
+                        <label for="status">Status da OS</label>
+                        <select id="status">
+                            <option value="Aberto">Aberto</option>
+                            <option value="Em Análise">Em Análise</option>
+                            <option value="Em Reparo">Em Reparo</option>
+                            <option value="Concluído">Concluído</option>
+                            <option value="Cancelado">Cancelado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="botoes-form">
+                    <button type="submit" id="btn-salvar" class="btn btn-primario">Cadastrar OS</button>
+                    <button type="button" id="btn-cancelar-edicao" class="btn btn-secundario oculto">Cancelar Edição</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="secao-lista">
+            <div class="cabecalho-lista">
+                <h2>Ordens de Serviço Cadastradas</h2>
+                <div class="filtro">
+                    <label for="filtro-status">Filtrar por Status:</label>
+                    <select id="filtro-status">
+                        <option value="Todas">Todas</option>
+                        <option value="Aberto">Aberto</option>
+                        <option value="Em Análise">Em Análise</option>
+                        <option value="Em Reparo">Em Reparo</option>
+                        <option value="Concluído">Concluído</option>
+                        <option value="Cancelado">Cancelado</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="tabela-responsiva">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Equipamento</th>
+                            <th>Prioridade</th>
+                            <th>Orçamento</th>
+                            <th>Status</th>
+                            <th>Entrada</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-os">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
